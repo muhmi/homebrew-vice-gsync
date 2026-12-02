@@ -23,6 +23,10 @@ class ViceGsync < Formula
     bin.install_symlink "x64sc-gsync" => "vice-gsync"
   end
 
+  def post_install
+    system "/usr/bin/codesign", "--force", "--deep", "--sign", "-", libexec/"VICE.app"
+  end
+
   test do
     assert_match "VICE", shell_output("#{bin}/vice-gsync --console --version")
     assert_match "-help", shell_output("#{bin}/vice-gsync --console --help")

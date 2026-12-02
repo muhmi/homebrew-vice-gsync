@@ -15,8 +15,8 @@ vice-gsync
 ```
 
 `x64sc-gsync` and `vsid-gsync` select the fork without replacing another VICE installation.
-The formula installs the release's bundled, ad-hoc signed application into the
-Cellar, keeping its signature intact.
+The formula installs the release's bundled application into the Cellar and
+ad-hoc signs it after Homebrew adjusts its bundled library install names.
 
 Unlike casks, formula downloads do not acquire Homebrew's quarantine attribute
 ([Homebrew source](https://github.com/Homebrew/brew/blob/HEAD/Library/Homebrew/cask/download.rb)).
