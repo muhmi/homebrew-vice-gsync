@@ -1,3 +1,34 @@
 # homebrew-vice-gsync
 
 Homebrew tap for vice-gsync.
+
+## Install
+
+Apple Silicon macOS Monterey or newer:
+
+```sh
+brew tap muhmi/vice-gsync
+brew install vice-gsync
+vice-gsync --console --help
+vice-gsync
+```
+
+`x64sc-gsync` and `vsid-gsync` select the fork without replacing another VICE installation.
+The formula installs the release's bundled, ad-hoc signed application into the
+Cellar, keeping its signature intact.
+
+Unlike casks, formula downloads do not acquire Homebrew's quarantine attribute
+([Homebrew source](https://github.com/Homebrew/brew/blob/HEAD/Library/Homebrew/cask/download.rb)).
+This avoids the downloaded-app Gatekeeper path without a Developer ID or
+notarization. It does not grant macOS privacy permissions: accessing protected
+folders or optional devices may still require consent. Headless checks do not
+verify every GUI permission path.
+
+The tap checks published releases hourly; prereleases are included. Run its
+`Update formula` workflow manually to refresh immediately. Draft releases are
+excluded. `brew update && brew upgrade vice-gsync` installs an update.
+
+```sh
+brew uninstall vice-gsync
+brew untap muhmi/vice-gsync
+```
