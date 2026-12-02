@@ -13,11 +13,14 @@ def releases():
 
 
 def main():
-    release = next(item for item in releases() if not item["draft"] and any(
-        re.fullmatch(r"vice-gsync-[\w.-]+-macos-arm64-[0-9a-f]+\.dmg", asset["name"])
-        for asset in item["assets"]))
+    release = next((item for item in releases() if not item["draft"] and not item["tag_name"].startswith("brew-tap-test-") and any(
+        re.fullmatch(r"vice-gsync-[\w.-]+-macos-arm64-[0-9a-f]+\.tar\.gz", asset["name"])
+        for asset in item["assets"])), None)
+    if release is None:
+        print("No published macOS tarball release")
+        return
     asset, = [asset for asset in release["assets"] if "-macos-arm64-" in asset["name"]
-              and asset["name"].endswith(".dmg")]
+              and asset["name"].endswith(".tar.gz")]
     tag = release["tag_name"]
     if not re.fullmatch(r"v[\w.-]+", tag):
         raise ValueError("unsupported release tag")

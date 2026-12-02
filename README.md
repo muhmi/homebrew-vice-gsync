@@ -8,6 +8,7 @@ Apple Silicon macOS Monterey or newer:
 
 ```sh
 brew tap muhmi/vice-gsync
+brew trust muhmi/vice-gsync
 brew install vice-gsync
 vice-gsync --console --help
 vice-gsync
@@ -30,5 +31,6 @@ excluded. `brew update && brew upgrade vice-gsync` installs an update.
 
 ```sh
 brew uninstall vice-gsync
+brew untrust muhmi/vice-gsync
 brew untap muhmi/vice-gsync
 ```
