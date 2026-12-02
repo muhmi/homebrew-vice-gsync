@@ -7,7 +7,7 @@ class ViceGsync < Formula
   license "GPL-2.0-or-later"
 
   depends_on arch: :arm64
-  depends_on macos: :monterey
+  depends_on macos: :tahoe
 
   def install
     app = Dir["**/VICE.app"].fetch(0)
@@ -25,7 +25,7 @@ class ViceGsync < Formula
 
   post_install_steps do
     run "/usr/bin/codesign",
-        args: ["--force", "--deep", "--sign", "-", "{{libexec}}/VICE.app"],
+        args:           ["--force", "--deep", "--sign", "-", "{{libexec}}/VICE.app"],
         writable_paths: ["libexec/VICE.app"]
   end
 

@@ -4,7 +4,7 @@ Homebrew tap for vice-gsync.
 
 ## Install
 
-Apple Silicon macOS Monterey or newer:
+Apple Silicon macOS Tahoe or newer:
 
 ```sh
 brew tap muhmi/vice-gsync
