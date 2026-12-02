@@ -4,6 +4,8 @@ from pathlib import Path
 import re
 from urllib.request import Request, urlopen
 
+FORMULA_PATH = Path(__file__).resolve().parents[1] / "Formula/vice-gsync.rb"
+
 
 def releases():
     request = Request("https://api.github.com/repos/muhmi/vice-gsync/releases",
@@ -30,7 +32,7 @@ def main():
         raise ValueError("unexpected release asset URL")
     with urlopen(url, timeout=120) as response:
         digest = hashlib.file_digest(response, "sha256").hexdigest()
-    path = Path(__file__).resolve().parents[1] / "Formula/vice-gsync.rb"
+    path = FORMULA_PATH
     formula = path.read_text()
     for field, value in (("url", url), ("version", tag.removeprefix("v")), ("sha256", digest)):
         formula, count = re.subn(rf'^  {field} "[^"]+"$', f'  {field} "{value}"', formula, flags=re.M)
