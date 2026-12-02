@@ -1,0 +1,37 @@
+class ViceGsync < Formula
+  desc "Commodore emulator with smooth frame pacing and tunable SID audio"
+  homepage "https://github.com/muhmi/vice-gsync"
+  url "https://github.com/muhmi/vice-gsync/releases/download/v3.10-gsync-m0-rc2/vice-gsync-3.10-macos-arm64-fe9b875.tar.gz"
+  version "3.10-gsync-m0-rc2"
+  sha256 "b506093ea65ae036f42db8a3c949339fa49458d641eeefea1e05667dbf025c1d"
+  license "GPL-2.0-or-later"
+
+  depends_on arch: :arm64
+  depends_on macos: :tahoe
+
+  def install
+    app = Dir["**/VICE.app"].fetch(0)
+    libexec.install app
+    %w[x64sc vsid].each do |program|
+      (bin/"#{program}-gsync").write <<~SH
+        #!/bin/bash
+        export VICE_INITIAL_CWD="$PWD"
+        export PROGRAM="#{program}"
+        exec "#{libexec}/VICE.app/Contents/Resources/VICE.sh" "$@"
+      SH
+    end
+    bin.install_symlink "x64sc-gsync" => "vice-gsync"
+  end
+
+  post_install_steps do
+    run "/usr/bin/codesign",
+        args:           ["--force", "--deep", "--sign", "-", "{{libexec}}/VICE.app"],
+        writable_paths: ["libexec/VICE.app"]
+  end
+
+  test do
+    assert_match "-help", shell_output("#{bin}/vice-gsync --console --help")
+    system "/usr/bin/codesign", "--verify", "--deep", "--strict", libexec/"VICE.app"
+    refute_match "com.apple.quarantine", shell_output("/usr/bin/xattr -lr #{libexec}")
+  end
+end

@@ -1,0 +1,26 @@
+name: Update formula
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-formula
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'muhmi/homebrew-vice-gsync'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - run: python3 -m unittest discover -s bin -p 'test_*.py'
+      - run: python3 bin/bump.py
+      - name: Commit release metadata
+        run: |
+          if git diff --quiet -- Formula/vice-gsync.rb; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -am 'vice-gsync: update release'
+          git push
