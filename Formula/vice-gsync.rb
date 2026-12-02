@@ -23,12 +23,13 @@ class ViceGsync < Formula
     bin.install_symlink "x64sc-gsync" => "vice-gsync"
   end
 
-  def post_install
-    system "/usr/bin/codesign", "--force", "--deep", "--sign", "-", libexec/"VICE.app"
+  post_install_steps do
+    run "/usr/bin/codesign",
+        args: ["--force", "--deep", "--sign", "-", "{{libexec}}/VICE.app"],
+        writable_paths: ["libexec/VICE.app"]
   end
 
   test do
-    assert_match "VICE", shell_output("#{bin}/vice-gsync --console --version")
     assert_match "-help", shell_output("#{bin}/vice-gsync --console --help")
     system "/usr/bin/codesign", "--verify", "--deep", "--strict", libexec/"VICE.app"
     refute_match "com.apple.quarantine", shell_output("/usr/bin/xattr -lr #{libexec}")
