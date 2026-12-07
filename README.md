@@ -25,9 +25,11 @@ notarization. It does not grant macOS privacy permissions: accessing protected
 folders or optional devices may still require consent. Headless checks do not
 verify every GUI permission path.
 
-The tap checks published releases hourly; prereleases are included. Run its
-`Update formula` workflow manually to refresh immediately. Draft releases are
-excluded. `brew update && brew upgrade vice-gsync` installs an update.
+The tap checks published releases on a five-minute schedule; prereleases are
+included. GitHub may delay scheduled runs. Its `Update formula` workflow installs
+and verifies the candidate before committing, including on a no-op update.
+Draft releases are excluded. `brew update && brew upgrade vice-gsync` installs
+an update.
 
 ```sh
 brew uninstall vice-gsync
