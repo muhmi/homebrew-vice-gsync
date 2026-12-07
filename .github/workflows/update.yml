@@ -1,8 +1,9 @@
 name: Update formula
 on:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '2-59/5 * * * *'
   workflow_dispatch:
+  pull_request:
 
 permissions:
   contents: write
@@ -14,12 +15,25 @@ concurrency:
 jobs:
   update:
     if: github.repository == 'muhmi/homebrew-vice-gsync'
-    runs-on: ubuntu-latest
+    runs-on: macos-26
+    timeout-minutes: 20
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      HOMEBREW_NO_INSTALL_CLEANUP: '1'
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
       - run: python3 -m unittest discover -s bin -p 'test_*.py'
       - run: python3 bin/bump.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Install working-tree formula
+        run: |
+          brew tap muhmi/vice-gsync "$GITHUB_WORKSPACE"
+          cp Formula/vice-gsync.rb "$(brew --repo muhmi/vice-gsync)/Formula/vice-gsync.rb"
+          brew install muhmi/vice-gsync/vice-gsync
+          python3 bin/check_install.py
       - name: Commit release metadata
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
           if git diff --quiet -- Formula/vice-gsync.rb; then exit 0; fi
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -am 'vice-gsync: update release'
