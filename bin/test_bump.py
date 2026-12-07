@@ -49,7 +49,7 @@ class BumpTests(unittest.TestCase):
 
     def test_selects_publication_time_then_id_independent_of_list_order(self):
         old = {"tag_name": "v3.10-rc4", "draft": False, "prerelease": False,
-               "published_at": "2026-12-07T15:12:26Z", "id": 4,
+               "published_at": "2026-12-07T15:12:26Z", "id": 10,
                "created_at": "2026-12-07T20:00:00Z",
                "assets": [{"name": "vice-gsync-3.10-macos-arm64-abcdef.tar.gz"}]}
         newest = {**old, "tag_name": "v3.10-rc5", "prerelease": True,
