@@ -1,9 +1,9 @@
 class ViceGsync < Formula
   desc "Commodore emulator with smooth frame pacing and tunable SID audio"
   homepage "https://github.com/muhmi/vice-gsync"
-  url "https://github.com/muhmi/vice-gsync/releases/download/v3.10-gsync-m0-rc3/vice-gsync-3.10-macos-arm64-3d39563.tar.gz"
-  version "3.10-gsync-m0-rc3"
-  sha256 "18670adae75628fcfd3f63a8743f12d7893af8b2e51d577b9e81794f168bf370"
+  url "https://github.com/muhmi/vice-gsync/releases/download/v3.10-gsync-m0-rc4/vice-gsync-3.10-macos-arm64-2d63923.tar.gz"
+  version "3.10-gsync-m0-rc4"
+  sha256 "57e544f9fc07aa5942d4a5f49104fb5ac152257f5221f91422ef6ad78fd922e1"
   license "GPL-2.0-or-later"
 
   depends_on arch: :arm64
