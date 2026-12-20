@@ -39,6 +39,10 @@ def select_release(items):
                key=lambda item: (item["published_at"], item["id"]), default=None)
 
 
+def stanzas(formula, field):
+    return re.findall(rf'^  {field} "([^"]+)"$', formula, re.M)
+
+
 def main():
     release = select_release(releases())
     if release is None:
@@ -51,17 +55,19 @@ def main():
     expected = f"https://github.com/muhmi/vice-gsync/releases/download/{tag}/{asset['name']}"
     if url != expected:
         raise ValueError("unexpected release asset URL")
+    formula = FORMULA_PATH.read_text()
+    if stanzas(formula, "url") == [url] and stanzas(formula, "sha256") == [asset["digest"].removeprefix("sha256:")]:
+        print(f"{tag} unchanged")
+        return
     with urlopen(url, timeout=120) as response:
         digest = hashlib.file_digest(response, "sha256").hexdigest()
     if asset.get("digest") != f"sha256:{digest}":
         raise ValueError("release asset digest mismatch")
-    path = FORMULA_PATH
-    formula = path.read_text()
     for field, value in (("url", url), ("version", tag.removeprefix("v")), ("sha256", digest)):
         formula, count = re.subn(rf'^  {field} "[^"]+"$', f'  {field} "{value}"', formula, flags=re.M)
         if count != 1:
             raise ValueError(f"expected one {field} stanza")
-    path.write_text(formula)
+    FORMULA_PATH.write_text(formula)
     print(tag)
 
 
