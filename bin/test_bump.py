@@ -36,6 +36,9 @@ class BumpTests(unittest.TestCase):
                 bump.main()
                 self.assertIn('version "3.10-gsync-rc3"', formula.read_text())
                 self.assertIn(hashlib.sha256(data).hexdigest(), formula.read_text())
+                download.reset_mock()
+                bump.main()
+                download.assert_not_called()
                 asset["digest"] = "sha256:" + "0" * 64
                 before = formula.read_text()
                 with self.assertRaisesRegex(ValueError, "digest mismatch"):
